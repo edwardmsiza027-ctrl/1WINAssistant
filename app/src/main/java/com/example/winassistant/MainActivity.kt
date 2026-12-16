@@ -252,7 +252,7 @@ class MainActivity : Activity() {
         return EditText(this).apply {
             hint = hintText
             textSize = 15f
-            singleLine = true
+            setSingleLine(true)
             setPadding(16, 12, 16, 12)
             background = getDrawable(android.R.drawable.edit_text)
         }
