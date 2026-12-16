@@ -11,23 +11,28 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # Download the repository
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # Install Java
       - name: Set up JDK
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: 17
+          java-version: '17'
 
+      # Set up Gradle
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
+      # Build the Android APK
       - name: Build APK
         run: gradle assembleDebug
 
+      # Save the APK
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
